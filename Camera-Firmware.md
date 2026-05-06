@@ -1,0 +1,1 @@
+## Documentation for the firmware controlling the ArduCAM
