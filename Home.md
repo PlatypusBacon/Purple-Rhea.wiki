@@ -4,7 +4,7 @@ This project follows Topic: <b>A) Camera Topics</B><br>
 Using an esp32-CAM camera module, multiple photos in a $360\degree$ arc around a placed object will be taken and analysed, outputting a calculated 3D scan after all images have been recorded and processed.<br>
 This will connect to the PC for visualisation and saving of the ```.obj``` file, where this could be printed or edited using 3D modelling software.
 ## Pipeline
-
+![pipeline](img/4011overview.drawio.png)
 ## Assumptions and Limitations
 Due to requirements of the project, as much processing as possible should be done on board. However due to memory capabilities of the seeed xiao (with 256KB fo RAM), This greatly limits the capability of the scan<br>
 To meet all criteria, this will be delegated as described in: [[Criteria-Breakdown]]
