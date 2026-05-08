@@ -5,6 +5,27 @@ Using an esp32-CAM camera module, multiple photos in a $360\degree$ arc around a
 This will connect to the PC for visualisation and saving of the ```.obj``` file, where this could be printed or edited using 3D modelling software.
 ## Pipeline/Block Diagram
 ![pipeline](img/RPi4011Proj.drawio.png)
+## Equipment
+- **Raspberry Pi 3B+:** Processes images captured by the ESP32-CAM to generate a 3D mesh.
+- **ESP32-CAM:** Captures images and transmits them to the base station for processing.
+- **360° Servo:** Rotates the camera to capture the subject from multiple angles.
+
+## Deliverables
+- Functional ESP32-CAM node capturing images on command via MQTT
+- Servo-driven orbital rig completing a full 360° sweep around a subject
+- On-board image processing pipeline on the Raspberry Pi 3B+ producing a 3D mesh
+- Exported `.obj` file viewable and editable in standard 3D software (e.g. Blender, MeshLab)
+- PC visualisation interface for reviewing and saving the reconstructed model
+- Project documentation including firmware source, wiring diagrams, and user guide
+
+## Key Performance Indicators
+- **Image capture reliability:** 100% of requested frames successfully captured and transmitted via MQTT
+- **Sweep coverage:** Evenly spaced images across the 360° arc
+- **Reconstruction accuracy:** Generated mesh visually recognisable as the scanned subject
+- **End-to-end processing time:** Full pipeline (capture, transfer, reconstruction, export) completed for an object
+- **Mesh quality:** Output `.obj` file imports without errors into standard 3D tools
+- **System uptime:** Completes a full scan cycle without requiring manual intervention or reset
+
 ## Assumptions and Limitations
 Due to requirements of the project, as much processing as possible should be done on board. 
 To meet all criteria, this will be delegated as described in: [[Criteria-Breakdown]]
