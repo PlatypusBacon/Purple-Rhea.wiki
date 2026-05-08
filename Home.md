@@ -95,7 +95,7 @@ The ESP32-CAM module uses an OV2640 image sensor connected via the DVP parallel 
 
 ### Accelerometer & Gyroscope (XIAO-nRF52840)
 
-The XIAO-nRF52840 features an onboard LSM6DS3TR-C 6-axis IMU with a 3-axis accelerometer and 3-axis gyroscope, connected via I2C. The IMU is mounted on the camera rig and sampled at each servo step to determine the camera's position and orientation at the moment of capture. The accelerometer and gyroscope data are fused using a complementary filter to produce a stable orientation estimate (roll, pitch, yaw). This positional metadata is transmitted alongside each captured image to the Raspberry Pi base node, where it is used to map each photo to its corresponding viewpoint during 3D reconstruction.
+The XIAO-nRF52840 IMU is mounted on the camera rig and sampled at each servo step to determine the camera's position and orientation at the moment of capture. The accelerometer and gyroscope data are fused using a complementary filter to produce a stable orientation estimate (roll, pitch, yaw). This positional metadata is transmitted alongside each captured image to the Raspberry Pi base node, where it is used to map each photo to its corresponding viewpoint during 3D reconstruction.
 
 
 
