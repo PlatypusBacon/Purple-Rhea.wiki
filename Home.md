@@ -3,7 +3,7 @@ This project follows Topic: <b>A) Camera Topics</B><br>
 ## Team Members and Roles
 
 ### Tyler Bergman (47434589)
-Role description here.
+Will be creating firmware for base node. This will be taken out in the following steps.
 
 ### Ben Yin (47434851)
 Role description here.
@@ -71,7 +71,7 @@ This will be done in the following steps:
 ## Camera Node
 The camera node will recieve and send packets to the Base node using the MQTT Protocol, sending camera packets after recieving a request for them.
 ### Firmware
-## Wireless Communication
+## Wireless Network Communications
 The non-trivial wireless communication that will be used is MQTT. This involves communication between devices classified as a MQTT Broker or an MQTT Client.<br>
 an MQTT Client connects to an MQTT Broker, and can be a publisher/subscriber, where a publisher sends messages and a subscriber recieves messages.<br><br>
 ![MQTT Connection](img/MQTTConnect.drawio.png)
