@@ -58,8 +58,8 @@ This will be done by writing to the servo using PWM,
 The camera node will recieve and send packets to the Base node using the MQTT Protocol, sending camera packets after recieving a request for them.
 ### Firmware
 
-## Pipeline/Block Diagram
-![pipeline](img/dikw_pyramid.png)
+## DIKW Pyramid
+![Pyramid](img/dikw_pyramid.png)
 
 ## Progress 
 [[progress]]
