@@ -43,3 +43,13 @@ This will be done by writing to the servo using PWM, and then
 The camera node will recieve and send packets to the Base node using the MQTT Protocol, sending camera packets after recieving a request for them.
 ### Firmware
 
+## Team Members and Roles
+
+### Tyler Bergman (47434589)
+Role description here.
+
+### Ben Yin (47434851)
+Role description here.
+
+### Jiaming Guan (47484333)
+Role description here.
