@@ -1,8 +1,10 @@
 # Embedded 3D model reconstruction using Orbital Images
 This project follows Topic: <b>A) Camera Topics</B><br>
 ## Project Statement
-Using an esp32-CAM camera module, multiple photos in a $360\degree$ arc around a placed object will be taken and analysed, outputting a calculated 3D scan after all images have been recorded and processed.<br>
-This will connect to the PC for visualisation and saving of the ```.obj``` file, where this could be printed or edited using 3D modelling software.
+The purpose of this project is to use an ESP32-CAM camera module that is mounted on a servo-driven rig to take multiple photos in a full $360\degree$ arc of a stationary object. The servo rotates at different angular intervals to ensure that there is enough coverage of the object for image processing. 
+
+The captured images are then processed on a Raspberry Pi Model B+ using OpenCV for preprocessing and feature extraction, before being passed through machibe learning techniques that reconstructs a 3D model from the 2D image set. The resulting model is exported as an .obj file, which is ready for visualisation and can be edited using 3D modelling software. 
+
 ## Pipeline/Block Diagram
 ![pipeline](img/RPi4011Proj.drawio.png)
 ## Equipment
