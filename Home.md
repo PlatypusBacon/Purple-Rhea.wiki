@@ -63,6 +63,18 @@ This will be done in the following steps:
 ## Camera Node
 The camera node will recieve and send packets to the Base node using the MQTT Protocol, sending camera packets after recieving a request for them.
 ### Firmware
+## Wireless Communication
+The non-trivial wireless communication that will be used is MQTT. This involves communication between devices classified as a MQTT Broker or an MQTT Client.<br>
+an MQTT Client connects to an MQTT Broker, and can be a publisher/subscriber, where a publisher sends messages and a subscriber recieves messages.<br><br>
+![MQTT Connection](img/MQTTConnect.drawio.png)
+<br><br>
+These messages are structured as 2+ bytes:<br>
+![MQTT Packet Structure](img/MQTTPacket.drawio.png)
+<br>
+For this project, the Camera node will be setup as an MQTT Client that is both a publisher and a subscriber, where it sends photo packets and recieves signals to take a photo to/from the base node.<br>
+The base node will therefore be the MQTT Broker the Camera node communicates with.
+<br><br>
+![alt text](img/MQTTComms.drawio.png)
 
 ## DIKW Pyramid
 ![Pyramid](img/dikw_pyramid.png)
