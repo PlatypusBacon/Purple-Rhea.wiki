@@ -35,8 +35,15 @@ The captured images are then processed on a Raspberry Pi Model B+ using OpenCV f
 ![pipeline](img/4011overview.drawio.png)
 >>>>>>> Stashed changes
 ## Assumptions and Limitations
-Due to requirements of the project, as much processing as possible should be done on board. 
-To meet all criteria, this will be delegated as described in: [[Criteria-Breakdown]]
+### Platform
+Due to requirements of the task, as much processing as possible should be done on board. The project will involve capturing 36 images (at $10\degree$ increments), storing these in memory, extracting features and mapping points. Therefore, processing and memory are both potential issues to the platform used, as this will require likely more than the XIAO-nrf52840 or the ESP32CAM alone. Therefore an alternate board was chosen for the base node to complete calcualtions, which was selected as the Raspberry Pi 3B+. The spec differences can be seen below:
+|Platform        |Memory|Resolution (36 images at $10\degree$ steps)|
+| ---------      | -----| ----      |
+|XIAO-nrf52840   |256 KB|80x60(maybe possible) |
+|Raspberry Pi 3B+|1 GB  |Large headroom, >1280×960   |
+|M5 Core         |8 MB  |320×240      |
+
+To explain the criteria met by this project, this is outlined here: [[Criteria-Breakdown]]
 ## Base Node
 The base node will control the movement of the servo motor with the camera node attached, and will transfer the final results to the PC.
 This will be done by writing to the servo using PWM, and then 
@@ -44,5 +51,18 @@ This will be done by writing to the servo using PWM, and then
 The camera node will recieve and send packets to the Base node using the MQTT Protocol, sending camera packets after recieving a request for them.
 ### Firmware
 
+<<<<<<< HEAD
 
 
+=======
+## Team Members and Roles
+
+### Tyler Bergman (47434589)
+Role description here.
+
+### Ben Yin (47434851)
+Role description here.
+
+### Jiaming Guan (47484333)
+Role description here.
+>>>>>>> refs/remotes/origin/master
