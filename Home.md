@@ -74,18 +74,6 @@ This will be done in the following steps:
 ## Camera Node
 The camera node will recieve and send packets to the Base node using the MQTT Protocol, sending camera packets after recieving a request for them.
 ### Firmware
-## Wireless Communication
-The non-trivial wireless communication that will be used is MQTT. This involves communication between devices classified as a MQTT Broker or an MQTT Client.<br>
-an MQTT Client connects to an MQTT Broker, and can be a publisher/subscriber, where a publisher sends messages and a subscriber recieves messages.<br><br>
-![MQTT Connection](img/MQTTConnect.drawio.png)
-<br><br>
-These messages are structured as 2+ bytes:<br>
-![MQTT Packet Structure](img/MQTTPacket.drawio.png)
-<br>
-For this project, the Camera node will be setup as an MQTT Client that is both a publisher and a subscriber, where it sends photo packets and recieves signals to take a photo to/from the base node.<br>
-The base node will therefore be the MQTT Broker the Camera node communicates with.
-<br><br>
-![alt text](img/MQTTComms.drawio.png)
 
 ## Sensor Integration
 
@@ -95,7 +83,7 @@ The ESP32-CAM module uses an OV2640 image sensor connected via the DVP parallel 
 
 ### Accelerometer & Gyroscope (XIAO-nRF52840)
 
-An MPU6050 6-axis IMU is connected to the ESP32 via I2C and mounted on the camera rig to track orientation during the orbital sweep. The accelerometer provides 3-axis linear acceleration (g) to verify the rig remains level, while the gyroscope provides 3-axis angular velocity (°/s) to confirm consistent rotational increments. At each servo step, IMU data is fused using a complementary filter to produce a stable orientation estimate (roll, pitch, yaw). This metadata is sent alongside each image via MQTT, allowing the Raspberry Pi to validate or correct assumed camera positions during reconstruction.
+The XIAO-nRF52840 features an onboard LSM6DS3TR-C 6-axis IMU with a 3-axis accelerometer and 3-axis gyroscope, connected via I2C. The IMU is mounted on the camera rig and sampled at each servo step to determine the camera's position and orientation at the moment of capture. The accelerometer and gyroscope data are fused using a complementary filter to produce a stable orientation estimate (roll, pitch, yaw). This positional metadata is transmitted alongside each captured image to the Raspberry Pi base node, where it is used to map each photo to its corresponding viewpoint during 3D reconstruction.
 
 
 
