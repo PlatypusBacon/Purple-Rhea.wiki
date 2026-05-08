@@ -1,5 +1,16 @@
 # Embedded 3D model reconstruction using Orbital Images
 This project follows Topic: <b>A) Camera Topics</B><br>
+## Team Members and Roles
+
+### Tyler Bergman (47434589)
+Role description here.
+
+### Ben Yin (47434851)
+Role description here.
+
+### Jiaming Guan (47484333)
+Role description here.
+
 ## Project Statement
 The purpose of this project is to use an ESP32-CAM camera module that is mounted on a servo-driven rig to take multiple photos in a full $360\degree$ arc of a stationary object. The servo rotates at different angular intervals to ensure that there is enough coverage of the object for image processing. 
 
@@ -45,20 +56,11 @@ Due to requirements of the task, as much processing as possible should be done o
 To explain the criteria met by this project, this is outlined here: [[Criteria-Breakdown]]
 ## Base Node
 The base node will control the movement of the servo motor with the camera node attached, and will transfer the final results to the PC.
-This will be done by writing to the servo using PWM, and then 
+This will be done by writing to the servo using PWM,
 ## Camera Node
 The camera node will recieve and send packets to the Base node using the MQTT Protocol, sending camera packets after recieving a request for them.
 ### Firmware
 
 
-
-## Team Members and Roles
-
-### Tyler Bergman (47434589)
-Role description here.
-
-### Ben Yin (47434851)
-Role description here.
-
-### Jiaming Guan (47484333)
-Role description here.
+## Progress 
+[[progress]]
