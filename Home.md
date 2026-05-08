@@ -55,8 +55,14 @@ Due to requirements of the task, as much processing as possible should be done o
 ### Criteria
 To explain the criteria met by this project, this is outlined here: [[Criteria-Breakdown]]
 ## Base Node
-The base node will control the movement of the servo motor with the camera node attached, and will transfer the final results to the PC.
-This will be done by writing to the servo using PWM,
+The base node will control the movement of the servo motor with the camera node attached, calculate the 3D mesh and transfer the final results to the PC.<br>
+As discussed, the best candidate for this node's platform is the Raspberry Pi 3B+, which allows for greater resolution images and superior accuracy.
+### Pipeline
+This will be done in the following steps:
+1. Write to the servo using PWM to increase $10\degree$
+2. ...
+### Structure
+
 ## Camera Node
 The camera node will recieve and send packets to the Base node using the MQTT Protocol, sending camera packets after recieving a request for them.
 ### Firmware
