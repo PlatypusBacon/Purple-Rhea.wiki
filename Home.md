@@ -11,6 +11,14 @@ Role description here.
 ### Jiaming Guan (47484333)
 Role description here.
 
+Steps
+1. Take photo from esp cam with signal from mqtt from base. then send.
+2. Feature extract from the photo
+3. Rotate the camera/base 360 deg in set increments
+4. Pc Side 
+
+
+
 ## Project Statement
 The purpose of this project is to use an ESP32-CAM camera module that is mounted on a servo-driven rig to take multiple photos in a full $360\degree$ arc of a stationary object. The servo rotates at different angular intervals to ensure that there is enough coverage of the object for image processing. 
 
