@@ -24,6 +24,9 @@ The purpose of this project is to use an ESP32-CAM camera module that is mounted
 
 The captured images are then processed on a Raspberry Pi Model B+ using OpenCV for preprocessing and feature extraction, before being passed through machibe learning techniques that reconstructs a 3D model from the 2D image set. The resulting model is exported as an .obj file, which is ready for visualisation and can be edited using 3D modelling software. 
 
+## Progress 
+[[progress]]
+
 ## Pipeline/Block Diagram
 ![pipeline](img/RPi4011Proj.drawio.png)
 ## Equipment
@@ -72,8 +75,17 @@ This will be done in the following steps:
 The camera node will recieve and send packets to the Base node using the MQTT Protocol, sending camera packets after recieving a request for them.
 ### Firmware
 
+## Sensor Integration
+
+### Camera (OV2640 - ESP32-CAM)
+
+The ESP32-CAM module uses an OV2640 image sensor connected via the DVP parallel interface, capturing JPEG-compressed frames at up to 1280x960. The base node (Raspberry Pi 3B+) sends an MQTT capture request over Wi-Fi, and the ESP32-CAM responds by capturing and publishing a single frame. This repeats at each 10° servo increment, producing 36 images per 360° sweep, which are then fed into the OpenCV preprocessing and 3D reconstruction pipeline on the Raspberry Pi.
+
+### Accelerometer & Gyroscope (XIAO-nRF52840)
+
+An MPU6050 6-axis IMU is connected to the ESP32 via I2C and mounted on the camera rig to track orientation during the orbital sweep. The accelerometer provides 3-axis linear acceleration (g) to verify the rig remains level, while the gyroscope provides 3-axis angular velocity (°/s) to confirm consistent rotational increments. At each servo step, IMU data is fused using a complementary filter to produce a stable orientation estimate (roll, pitch, yaw). This metadata is sent alongside each image via MQTT, allowing the Raspberry Pi to validate or correct assumed camera positions during reconstruction.
+
+
+
 ## DIKW Pyramid
 ![Pyramid](img/dikw_pyramid.png)
-
-## Progress 
-[[progress]]
