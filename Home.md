@@ -32,9 +32,9 @@ Due to requirements of the task, as much processing as possible should be done o
 |Platform        |Memory|Resolution (36 images at $10\degree$ steps)|
 | ---------      | -----| ----      |
 |XIAO-nrf52840   |256 KB|80x60(maybe possible) |
-|Raspberry Pi 3B+|1 GB  |Large headroom, >1280×960   |
+|Raspberry Pi 3B+|1 GB  |Large headroom > 1280×960   |
 |M5 Core         |8 MB  |320×240      |
-
+### Criteria
 To explain the criteria met by this project, this is outlined here: [[Criteria-Breakdown]]
 ## Base Node
 The base node will control the movement of the servo motor with the camera node attached, and will transfer the final results to the PC.
