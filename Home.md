@@ -3,7 +3,8 @@ This project follows Topic: <b>A) Camera Topics</B><br>
 ## Team Members and Roles
 
 ### Tyler Bergman (47434589)
-Will be creating firmware for base node. This will be taken out in the following steps.
+Will be creating firmware for base node. This will be taken out in the following steps:
+- Create 
 
 ### Ben Yin (47434851)
 Role description here.
