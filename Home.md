@@ -11,7 +11,6 @@ I will be responsible for designing and building the mechanical turntable rig us
 
 
 ### Jiaming Guan (47484333)
-Role description here.
 Jiaming's role in this project is the image acquisition subsystem of the project. This is reponsible for reliably capturing and transmitting sets of images that is used for forming the foundation of the 3D reconstruction pipeline. The ESP32-C3 CAM module serves as the imaging unit, which takes a photo when a message is received through an MQTT message, published by the base node. When receiving the trigger signal over Wi-Fi, the image captures an image (containing the degrees) and transmits it back to the base node in JPEG back for processing. The ESP32-C3 CAM module involves capturing 36 images at $10\degree$ increments. His other role in this project involves constructing the PC side, which is the pc visualisation interface for reviewing and saving the reconstructed model that can be interacted with.
 
 ## Project Statement
