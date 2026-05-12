@@ -37,12 +37,12 @@ s
 - Project documentation including firmware source, wiring diagrams, and user guide
 
 ## Key Performance Indicators
-- **Image capture reliability:** 100% of requested frames successfully captured and transmitted via MQTT
-- **Sweep coverage:** Evenly spaced images across the 360° arc
-- **Reconstruction accuracy:** Generated mesh visually recognisable as the scanned subject
-- **End-to-end processing time:** Full pipeline (capture, transfer, reconstruction, export) completed for an object
-- **Mesh quality:** Output `.obj` file imports without errors into standard 3D tools
-- **System uptime:** Completes a full scan cycle without requiring manual intervention or reset
+- **Image capture reliability:** 100% of requested frames successfully captured and transmitted via MQTT across all 36 images, without any packets being dropped or any image payloads requiring retransmission of some sort. 
+- **Sweep coverage:** The evenly spaced images are captured at uniform 10° increments across the 360° arc with an angular error of no more than ±1° per step. 
+- **Reconstruction accuracy:** Generated mesh visually recognisable as the scanned subject, with the key features (edges, surface, symmetry) perserved and consistent with the physical object when viewed of the PC software. 
+- **End-to-end processing time:** Full pipeline: MQTT-triggered capture, Wi-Fi transmission, OpenCV preprocessing, feature extraction, 3D reconstruction, and .obj file export. 
+- **Mesh quality:** The output which is an `.obj` file can be imported into the standard 3D tools and is free of any geometric errors and produces a closed or near closed surface mesh. 
+- **System uptime:** Completes a 36-step full scan cycle without requiring manual intervention or reset, or the loss of MQTT connectivity between the ESP32 CAM and the base node. 
 
 ## Assumptions and Limitations
 ### Base Node Platform
