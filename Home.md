@@ -7,7 +7,8 @@ Will be creating firmware for base node. This will be taken out in the following
 - Create 
 
 ### Ben Yin (47434851)
-Role description here.
+I will be responsible for designing and building the mechanical turntable rig used to rotate the object being scanned. I will also implement a Kalman filter on the XIAO to fuse accelerometer and gyroscope data, providing accurate positional estimates of the camera at the moment each photo is captured.
+
 
 ### Jiaming Guan (47484333)
 Role description here.
