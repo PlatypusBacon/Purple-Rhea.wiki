@@ -80,6 +80,20 @@ The ESP32-CAM module uses an OV2640 image sensor connected via the DVP parallel 
 The XIAO-nRF52840 IMU is mounted on the camera rig and sampled at each servo step to determine the camera's position and orientation at the moment of capture. The accelerometer and gyroscope data are fused using a complementary filter to produce a stable orientation estimate (roll, pitch, yaw). This positional metadata is transmitted alongside each captured image to the Raspberry Pi base node, where it is used to map each photo to its corresponding viewpoint during 3D reconstruction.
 
 
-
 ## DIKW Pyramid
 ![Pyramid](img/dikw_pyramid.png)
+## Zephyr Kernel Features
+### Work Queues (k_work)
+Will be used to allow Kalman updating to be done from a queue of sensor data allowing the interrupt to be defined from the sensor read, and preventing any missed samples.
+### Message Queues
+Will be used for communication between the Camera and Tracking nodes to prevent race conditions when sending over MQTT
+### Threads
+Threads will be used to prevent holdups between the communication, Kalman filter calculation and sensor reading.
+## Zephyr RTOS Advanced Libraries
+Zephyr advanced libraries will be used in the Tracking node for location calculation and sensor usage.<br>
+### Sensor subsystem
+The zephyr sensor drivers will be used to retrieve and store sensor data
+### nano-pb
+This gives a structured format to send over MQTT, which will be very useful to communicate between the Base node and the Camera node, due to the cross-platform nature of this communication.
+### Zephyr MQTT Client
+Used for the MQTT communication between nodes.
