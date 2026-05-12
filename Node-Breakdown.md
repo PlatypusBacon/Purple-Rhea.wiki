@@ -15,10 +15,13 @@ The camera node will recieve and send packets to the Base node using the MQTT Pr
 ## Pipeline
 1. Recieves signal from base node to take photo
 2. Implement firmware to capture photo using ESP32-CAM
-3. initialisation and reading from gyroscope and accelerometer
-4. Kalman filter calculation of location from sensor readings
-5. Structure to send to base node matching base node storage structure (in different language)
+3. Communication with Tracking node
+4. Structure to send to base node matching base node storage structure (in different language)
 ## Firmware
 
 # Tracking Node
-The tracking node 
+The tracking node will use current sensor data to calculate the current position of the node and camera using a Kalman filter on the moving position as a result of the servo motor.
+## Pipeline
+1. initialisation and reading from gyroscope and accelerometer
+2. Structure for getting current location updated from all (or many) past readings as input to kalman fitler
+3. Kalman filter calculation of location from sensor readings
