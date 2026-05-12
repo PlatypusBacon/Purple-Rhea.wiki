@@ -27,7 +27,7 @@ The captured images are then processed on a Raspberry Pi Model B+ using OpenCV f
 - **Raspberry Pi 3B+:** Processes images captured by the ESP32-CAM to generate a 3D mesh.
 - **ESP32-CAM:** Captures images and transmits them to the base station for processing.
 - **360° Servo:** Rotates the camera to capture the subject from multiple angles.
-
+s
 ## Deliverables
 - Functional ESP32-CAM node capturing images on command via MQTT
 - Servo-driven orbital rig completing a full 360° sweep around a subject
