@@ -3,7 +3,7 @@ This project follows Topic: <b>A) Camera Topics</B><br>
 ## Team Members and Roles
 
 ### Tyler Bergman (47434589)
-I will be responsible for creating firmware for base node, and structuring communications between the nodes. This will involve the definition of structures to store the data for calculations and signalling between the ndoes, and then the full processing pipeline on the base node ([Pipeline]). This will ultimately be sent to the PC.
+I will be responsible for creating firmware for base node, and structuring communications between the nodes. This will involve the definition of structures to store the data for calculations and signalling between the ndoes, and then the full processing pipeline on the base node ([[Pipeline]]). This will ultimately be sent to the PC.
 
 
 ### Ben Yin (47434851)
@@ -22,7 +22,7 @@ The captured images are then processed on a Raspberry Pi Model B+ using OpenCV f
 [[progress]]
 
 ## Pipeline/Block Diagram
-![pipeline](img/RPi4011Proj.drawio.png)
+![pipeline](img/4011Updated.png)
 ## Equipment
 - **Raspberry Pi 3B+:** Processes images captured by the ESP32-CAM to generate a 3D mesh.
 - **ESP32-CAM:** Captures images and transmits them to the base station for processing.
@@ -44,8 +44,6 @@ The captured images are then processed on a Raspberry Pi Model B+ using OpenCV f
 - **Mesh quality:** Output `.obj` file imports without errors into standard 3D tools
 - **System uptime:** Completes a full scan cycle without requiring manual intervention or reset
 
-## Pipeline
-![pipeline](img/4011overview.drawio.png)
 ## Assumptions and Limitations
 ### Platform
 Due to requirements of the task, as much processing as possible should be done on board. The project will involve capturing 36 images (at $10\degree$ increments), storing these in memory, extracting features and mapping points. Therefore, processing and memory are both potential issues to the platform used, as this will require likely more than the XIAO-nrf52840 or the ESP32CAM alone. Therefore an alternate board was chosen for the base node to complete calcualtions, which was selected as the Raspberry Pi 3B+. The spec differences can be seen below:
