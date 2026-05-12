@@ -7,7 +7,7 @@ I will be responsible for creating firmware for base node, and structuring commu
 
 
 ### Ben Yin (47434851)
-I will be responsible for designing and building the mechanical turntable rig used to rotate the object being scanned. I will also implement a Kalman filter on the XIAO to fuse accelerometer and gyroscope data, providing accurate positional estimates of the camera at the moment each photo is captured.
+I will be responsible for designing and building the mechanical turntable rig used to rotate the object being scanned. I will also implement a Kalman filter on the tracking node using a XIAO-nrf52840 to fuse accelerometer and gyroscope data, providing accurate positional estimates of the camera at the moment each photo is captured.
 
 
 ### Jiaming Guan (47484333)
