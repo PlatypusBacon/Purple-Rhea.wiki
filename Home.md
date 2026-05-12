@@ -45,7 +45,7 @@ The captured images are then processed on a Raspberry Pi Model B+ using OpenCV f
 - **System uptime:** Completes a full scan cycle without requiring manual intervention or reset
 
 ## Assumptions and Limitations
-### Platform
+### Base Node Platform
 Due to requirements of the task, as much processing as possible should be done on board. The project will involve capturing 36 images (at $10\degree$ increments), storing these in memory, extracting features and mapping points. Therefore, processing and memory are both potential issues to the platform used, as this will require likely more than the XIAO-nrf52840 or the ESP32CAM alone. Therefore an alternate board was chosen for the base node to complete calcualtions, which was selected as the Raspberry Pi 3B+. The spec differences can be seen below:
 |Platform        |Memory|Resolution (36 images at $10\degree$ steps)|
 | ---------      | -----| ----      |
@@ -54,27 +54,8 @@ Due to requirements of the task, as much processing as possible should be done o
 |M5 Core         |8 MB  |320×240      |
 ### Criteria
 To explain the criteria met by this project, this is outlined here: [[Criteria-Breakdown]]
-## Base Node
-The base node will control the movement of the servo motor with the camera node attached, calculate the 3D mesh and transfer the final results to the PC.<br>
-As discussed, the best candidate for this node's platform is the Raspberry Pi 3B+, which allows for greater resolution images and superior accuracy.
-### Pipeline
-This will be done in the following steps:
-1. Signalling communication with the Camera node to take a photo
-2. Storage structuring to handle 36 photos and locations
-3. Control of servo
-4. Recieving of photos and locations over MQTT
-5. send structure to PC for display
-### Structure
-
-## Camera Node
-The camera node will recieve and send packets to the Base node using the MQTT Protocol, sending camera packets after recieving a request for them.
-### Pipeline
-1. Recieves signal from base node to take photo
-2. Implement firmware to capture photo using ESP32-CAM
-3. initialisation and reading from gyroscope and accelerometer
-4. Kalman filter calculation of location from sensor readings
-5. Structure to send to base node matching base node storage structure (in different language)
-### Firmware
+## Node Breakdown
+[[Node-Breakdown]]
 ## Wireless Network Communications
 The non-trivial wireless communication that will be used is MQTT. This involves communication between devices classified as a MQTT Broker or an MQTT Client.<br>
 an MQTT Client connects to an MQTT Broker, and can be a publisher/subscriber, where a publisher sends messages and a subscriber recieves messages.<br><br>
