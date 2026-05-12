@@ -82,6 +82,10 @@ The XIAO-nRF52840 IMU is mounted on the camera rig and sampled at each servo ste
 
 ## DIKW Pyramid
 ![Pyramid](img/dikw_pyramid.png)
+
+## Gantt Chart
+![Gantt Chart](img/ganttchart.png)
+
 ## Zephyr Kernel Features
 ### Work Queues (k_work)
 Will be used to allow Kalman updating to be done from a queue of sensor data allowing the interrupt to be defined from the sensor read, and preventing any missed samples.
