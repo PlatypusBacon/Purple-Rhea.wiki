@@ -3,8 +3,8 @@ This project follows Topic: <b>A) Camera Topics</B><br>
 ## Team Members and Roles
 
 ### Tyler Bergman (47434589)
-Will be creating firmware for base node. This will be taken out in the following steps:
-- Create 
+I will be responsible for creating firmware for base node, and structuring communications between the nodes. This will involve the definition of structures to store the data for calculations and signalling between the ndoes, and then the full processing pipeline on the base node ([Pipeline]). This will ultimately be sent to the PC.
+
 
 ### Ben Yin (47434851)
 Role description here.
@@ -68,12 +68,21 @@ The base node will control the movement of the servo motor with the camera node 
 As discussed, the best candidate for this node's platform is the Raspberry Pi 3B+, which allows for greater resolution images and superior accuracy.
 ### Pipeline
 This will be done in the following steps:
-1. Write to the servo using PWM to increase $10\degree$
-2. ...
+1. Signalling communication with the Camera node to take a photo
+2. Storage structuring to handle 36 photos and locations
+3. Control of servo
+4. Recieving of photos and locations over MQTT
+5. send structure to PC for display
 ### Structure
 
 ## Camera Node
 The camera node will recieve and send packets to the Base node using the MQTT Protocol, sending camera packets after recieving a request for them.
+### Pipeline
+1. Recieves signal from base node to take photo
+2. Implement firmware to capture photo using ESP32-CAM
+3. initialisation and reading from gyroscope and accelerometer
+4. Kalman filter calculation of location from sensor readings
+5. Structure to send to base node matching base node storage structure (in different language)
 ### Firmware
 ## Wireless Network Communications
 The non-trivial wireless communication that will be used is MQTT. This involves communication between devices classified as a MQTT Broker or an MQTT Client.<br>
