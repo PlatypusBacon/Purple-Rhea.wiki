@@ -82,6 +82,18 @@ The XIAO-nRF52840 IMU is mounted on the camera rig and sampled at each servo ste
 
 ## DIKW Pyramid
 ![Pyramid](img/dikw_pyramid.png)
+#### Data Layer (Raw, unprocessed)
+- **Camera Frames:** 36 raw images captured at 10° servo increments
+- **IMU Sensor Streams:** Accelerometer and gyroscope readings from the XIAO-nRF52840 per servo step
+- **MQTT packets:** Raw Wi-Fi messages between ESP32-CAM and Raspberry Pi base node
+#### Information Layer (Processed & structured)
+- **IMU-derived orientation:** Roll, pitch, yaw from complementary from fusion between accelerometer and gyroscope
+- **Depth estimates:** Triangulated 3D positions from matched feature pairs
+#### Knowledge Layer (Logic & algorithms applied)
+- **Mesh validation:** Checks for closed surfaces, non-intersecting triangles, face normal consistency
+#### Wisdom Layer (Critical decisions & design judgments)
+- **Output format:**  Export as .obj with normals for editability, prioritising user control over smoothing
+- **Reconstruction:** Preserve sharp edges and fine details over over-smoothed surfaces so that it adheres to real life physics
 
 ## Gantt Chart
 ![Gantt Chart](img/ganttchart.png)
