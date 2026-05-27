@@ -10,7 +10,7 @@ The final prototype captured a **36-frame 360° sweep** at **10° spacing**, tra
 
 ## Timeline
 
-| Date | GitHub-linked progress | Project progress |
+| Date | Github Commits | Project progress |
 |---|---|---|
 | 16/5 – 18/5 | Camera and motion code modified; stepper spinning script added | Early capture and rotation tests began. The team moved from planning into practical testing of the camera node and rotating rig. |
 | 19/5 | Added test images; changed `capture_one` to repeatedly take photos; added more image data and longer arm testing | Camera capture was tested repeatedly using sample image sets. Mechanical spacing and arm length were adjusted to improve capture geometry. |
